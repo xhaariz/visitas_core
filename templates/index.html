@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Visitas</title>
+   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+   <h1>Contador de visitas 𝜗ৎ</h1>
+   <p>Has visitado esta página <strong>{{ visitas }}</strong> veces.</p>
+   <p>El contador ha sido reiniciado <strong>{{ reinicios }}</strong> veces.</p>
+   <form action="/aumentar2" method="POST">
+       <button type="submit">Aumentar ╰┈➤ +3</button>
+   </form>
+   <form action="/reiniciar" method="POST">
+       <button type="submit">Reiniciar contador 𐔌՞. .՞𐦯</button>
+   </form>
+   <form action="/aumentar" method="POST">
+       <input type="number" name="cantidad" min="1" placeholder="Cantidad a aumentar" required>
+       <button type="submit">Aumentar visitas ᯓ★</button>
+   </form>
+   <form action="/destruir_sesion" method="GET">
+       <button type="submit">Destruir sesión ⋆˚꩜｡</button>
+   </form>
+</body>
+</html>

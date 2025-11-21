@@ -1,0 +1,167 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+:root{
+  --bg: #0f172a;     
+  --text: #e5e7eb;    
+  --primary: #d5148f;   
+  --primary-2: #e45c9c; 
+  --accent: #710039;    
+  --danger: #d0498f;   
+  --warn: #ce4de4; 
+  --ring: rgba(37, 99, 235, .35);
+  --radius: 16px;
+  --shadow: 0 10px 25px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.25);
+}
+
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569;
+    --shadow: 0 10px 25px rgba(2,6,23,.08), 0 2px 6px rgba(2,6,23,.06);
+  }
+}
+
+body{
+  margin:0;
+  display:grid;
+  place-items:center;
+  background: radial-gradient(1200px 800px at 80% -10%, rgba(37,99,235,.15), transparent 60%),
+              radial-gradient(900px 600px at -10% 120%, rgba(34,197,94,.12), transparent 60%),
+              var(--bg);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  padding: 32px;
+}
+
+
+body > h1, body > p, body > form{
+  width: 100%;
+  max-width: 720px;
+}
+
+body > h1{
+  margin: 0 0 12px 0;
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.info-card{
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+  margin: 12px 0 20px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(148,163,184,.15);
+}
+
+body > p{
+  padding: 0;
+  margin: 0;
+}
+body > p:first-of-type{
+  margin-top: 8px;
+}
+
+@supports(selector(:has(*))){
+  body:has(p + p) p:first-of-type{
+    padding: 20px;
+    background: var(--card);
+    border-radius: var(--radius) var(--radius) 0 0;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(148,163,184,.15);
+    margin: 12px 0 0;
+  }
+  body:has(p + p) p:last-of-type{
+    padding: 20px;
+    background: var(--card);
+    border-radius: 0 0 var(--radius) var(--radius);
+    border: 1px solid rgba(148,163,184,.15);
+    border-top: none;
+    box-shadow: var(--shadow);
+    margin: 0 0 20px;
+  }
+}
+
+p{
+  color: var(--muted);
+  font-size: 16px;
+}
+strong{ color: var(--text); }
+
+form{
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(148,163,184,.15);
+  margin: 14px 0;
+}
+
+form:has(input[type="number"]){
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+input[type="number"]{
+  width: 100%;
+  appearance: textfield;
+  padding: 12px 14px;
+  font-size: 16px;
+  color: var(--text);
+  background: transparent;
+  border: 1.5px solid rgba(148,163,184,.35);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s, transform .05s;
+}
+input[type="number"]::placeholder{ color: var(--muted); }
+input[type="number"]:focus{
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+button{
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1;
+  transition: transform .05s ease, box-shadow .2s ease, background .2s ease, opacity .2s;
+  box-shadow: 0 6px 14px rgba(2,6,23,.18);
+  background: linear-gradient(180deg, var(--primary), var(--primary-2));
+  color: white;
+}
+
+button:hover{ transform: translateY(-1px); }
+button:active{ transform: translateY(0); box-shadow: 0 3px 8px rgba(2,6,23,.22); }
+button:focus-visible{ outline: none; box-shadow: 0 0 0 4px var(--ring), 0 6px 14px rgba(2,6,23,.18); }
+
+form[action="/aumentar2"] button{ background: linear-gradient(180deg, var(--accent), #a3165c); }
+form[action="/reiniciar"] button{ background: linear-gradient(180deg, var(--warn), #d973eb); }
+form[action="/destruir_sesion"] button{ background: linear-gradient(180deg, var(--danger), #d0498f); }
+
+@media (max-width: 520px){
+  form{ padding: 14px; }
+  button{ width: 100%; }
+  form:has(input[type="number"]){
+    grid-template-columns: 1fr;
+  }
+}
+
+h1::after{
+  content: "";
+  display: block;
+  width: 72px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  opacity: .9;
+}
